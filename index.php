@@ -1,10 +1,16 @@
 <?php
-  $numero = 7;
-
-  if ($numero < 1 || $numero > 12) {
-    $esValid = false;
+  if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $numero = (int)$_POST["numero"];
   } else {
-    $esValid = true;
+    $numero = null;
+  }
+
+  if ($numero !== null) {
+    if ($numero < 1 || $numero > 12) {
+      $esValid = false;
+    } else {
+      $esValid = true;
+    }
   }
 ?>
 <!DOCTYPE html>
@@ -22,6 +28,27 @@
     h1 {
       color: #333;
       text-align: center;
+    }
+    form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    input[type="number"] {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1em;
+    }
+    button {
+      padding: 8px 16px;
+      background-color: #4a90d9;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1em;
+      cursor: pointer;
     }
     table {
       width: 100%;
@@ -60,29 +87,39 @@
 </head>
 <body>
 
-  <?php if (!$esValid): ?>
+  <h1>Taula de multiplicar</h1>
 
-    <div class="error">
-      Error: El número <?= $numero ?> ha de ser entre 1 i 12.
-    </div>
+  <form action="index.php" method="POST">
+    <input type="number" name="numero" placeholder="Escriu un número (1-12)" value="<?= $numero ?? '' ?>">
+    <button type="submit">Generar</button>
+  </form>
 
-  <?php else: ?>
+  <?php if ($numero !== null): ?>
 
-    <h1>Taula del <?= $numero ?></h1>
-    <table>
-      <thead>
-        <tr><th><?= $numero ?> × ...</th><th>Resultat</th></tr>
-      </thead>
-      <tbody>
-        <?php for ($i = 1; $i <= 10; $i++): ?>
-          <?php $classe = ($i % 2 == 0) ? "parell" : "senar"; ?>
-          <tr class="<?= $classe ?>">
-            <td><?= $numero ?> × <?= $i ?></td>
-            <td><strong><?= $numero * $i ?></strong></td>
-          </tr>
-        <?php endfor; ?>
-      </tbody>
-    </table>
+    <?php if (!$esValid): ?>
+
+      <div class="error">
+        Error: El número <?= $numero ?> ha de ser entre 1 i 12.
+      </div>
+
+    <?php else: ?>
+
+      <table>
+        <thead>
+          <tr><th><?= $numero ?> × ...</th><th>Resultat</th></tr>
+        </thead>
+        <tbody>
+          <?php for ($i = 1; $i <= 10; $i++): ?>
+            <?php $classe = ($i % 2 == 0) ? "parell" : "senar"; ?>
+            <tr class="<?= $classe ?>">
+              <td><?= $numero ?> × <?= $i ?></td>
+              <td><strong><?= $numero * $i ?></strong></td>
+            </tr>
+          <?php endfor; ?>
+        </tbody>
+      </table>
+
+    <?php endif; ?>
 
   <?php endif; ?>
 
